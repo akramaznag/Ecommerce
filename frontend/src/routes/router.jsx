@@ -6,13 +6,19 @@ import BeltsPage from "../pages/BeltsPage";
 import BagsPage from "../pages/BagsPage";
 import WalletsPage from "../pages/WalletsPage"
 import ProductDetails from "../pages/ProductDetails";
-
+import AdminDashboard from "../pages/admin/AdminDashboard"
 const router = createBrowserRouter(
     [
         {
             path:'/',
             element:<GuestLayout/>,
             children:[
+
+                //admin route
+                {
+                    path:'admin/',
+                    element:<AdminDashboard/>
+                },
                 {
                     index:true,
                     element:<LandingPage/>

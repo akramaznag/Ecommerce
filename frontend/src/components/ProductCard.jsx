@@ -1,8 +1,9 @@
 import {ArrowRight,ArrowUpRight, EyeIcon, Heart, PlusIcon, Quote, Star} from "lucide-react";
+import { Link } from "react-router-dom";
  export default function ProductCard({product}) {
    return (
         
-        <div className='h-[250px] md:h-auto col-span-2 lg:col-span-1 bg-red  relative group mb-40 md:mb-40 lg:mb-0'>
+        <a href={`/product/${product.id}`} className='h-[250px] md:h-auto col-span-2 lg:col-span-1 bg-red  relative group mb-40 md:mb-40 lg:mb-0'>
               <div className='h-full md:h-70 overflow-hidden'>
                     <img className='absolute   inset-0 w-full h-full transform-opacity duration-700 ease-in-out object-cover opacity-100 group-hover:opacity-0 ' src={product.images[0]} alt="" />
                     <img className='absolute   inset-0 w-full h-full transform-opacity duration-700 ease-in-out object-cover opacity-0 group-hover:opacity-100' src={product.images[1]} alt="" />
@@ -111,7 +112,7 @@ import {ArrowRight,ArrowUpRight, EyeIcon, Heart, PlusIcon, Quote, Star} from "lu
 
 
 
-         </div>
+         </a>
    )
  }
  

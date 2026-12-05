@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import {Heart, Menu, Search, ShoppingBag} from "lucide-react";
+import {Heart, Menu, Search, ShoppingBag, UserIcon} from "lucide-react";
 import { useDispatch} from 'react-redux';
-import {toggleMenu} from "../redux/uiSlice.js"
+import {toggleMenu,toggleSearchBar} from "../redux/uiSlice.js"
 import {links} from '../static/static.js'
 import { Link } from 'react-router-dom';
 
@@ -61,7 +61,7 @@ export default function Header() {
         </div>
 
      </div>
-    <div className={`w-full bg-gray-100 flex  sticky top-0 z-40 px-7 py-4  lg:px-10 lg:py-4 items-center gap-x-3 border-gray-300 ${isScrolled ? 'border-b  shadow-sm transform-all duration-200 ease-in-out':''}`} >
+    <div className={`w-full font-poppins bg-gray-100 flex  sticky top-0 z-40 px-7 py-4  lg:px-10 lg:py-4 items-center gap-x-3 border-gray-300 ${isScrolled ? 'border-b  shadow-sm transform-all duration-200 ease-in-out':''}`} >
         {/* Header menu */}
         <div className='flex w-full lg:w-[36.5%]'>
            
@@ -91,11 +91,16 @@ export default function Header() {
 
         {/* options */}
 
-        <div className='flex items-center justify-end w-full lg:w-[34%] gap-x-4 md:gap-x-5  bg-green '>
+        <div className='flex items-center justify-end w-full lg:w-[34%] gap-x-4 md:gap-x-6  bg-green '>
 
-            <div className='flex items-center gap-x-2 hover:text-cream hover:cursor-default'>
+            <div onClick={()=>dispatch(toggleSearchBar(true))} className='flex items-center gap-x-2 hover:text-cream hover:cursor-default'>
                 <Search className='w-4 h-4 md:w-4.5 md:h-4.5 font-sans font-semibold' />
                 <div className='uppercase tracking-[0.20em] hidden md:block md:text-xs font-sans font-semibold '>search</div>
+            </div>
+
+            <div className='flex items-center gap-x-2 hover:text-cream hover:cursor-default'>
+                <UserIcon className='w-4 h-4 md:w-4.5 md:h-4.5 font-sans font-semibold' />
+                <div className='uppercase tracking-[0.20em] hidden md:block md:text-xs font-sans font-semibold '>login</div>
             </div>
 
              <div className='flex items-center hover:text-cream'>
