@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import GuestLayout from "../layouts/GuestLayout";
+import Layout from "../layouts/Layout";
 import LandingPage from "../pages/LandingPage";
 import ShopingPage from "../pages/ShopingPage";
 import BeltsPage from "../pages/BeltsPage";
@@ -11,7 +11,7 @@ const router = createBrowserRouter(
     [
         {
             path:'/',
-            element:<GuestLayout/>,
+            element:<Layout/>,
             children:[
 
                 //admin route

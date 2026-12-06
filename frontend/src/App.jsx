@@ -1,12 +1,12 @@
 import React from "react";
-import GuestLayout from "./layouts/GuestLayout";
+import Layout from "./layouts/Layout";
 
 function App() {
 
 
 
   return (
-    <GuestLayout/>
+    <Layout/>
 
   )
 }

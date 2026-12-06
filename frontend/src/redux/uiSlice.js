@@ -1,7 +1,8 @@
 import {createSlice} from "@reduxjs/toolkit";
 const initialState = {
     menuOpened:false,
-    searchBarOpened:false
+    searchBarOpened:false,
+    productPopup:false,
 }
 
 const userSlice = createSlice({
@@ -13,11 +14,14 @@ const userSlice = createSlice({
         },
         toggleSearchBar:(state,action)=>{
             state.searchBarOpened=action.payload
+        },
+        toggleProductPopup:(state,action)=>{
+            state.productPopup=action.payload
         }
       
     }
 })
 
-export const {toggleMenu,toggleSearchBar} = userSlice.actions
+export const {toggleMenu,toggleSearchBar,toggleProductPopup} = userSlice.actions
 
 export default userSlice.reducer;

@@ -5,12 +5,14 @@ import { useSelector } from 'react-redux'
 import PopupMenu from '../ui/PopupMenu';
 import SearbarPopup from '../ui/SearbarPopup';
 import Footer from '../components/Footer';
+import ProductPopUp from '../ui/ProductPopUp';
 
 
-function GuestLayout() {
+function Layout() {
 
   const menuStatus = useSelector(state=>state.UI.menuOpened);
   const searchBarStatus = useSelector(state=>state.UI.searchBarOpened);
+  const productPopup =useSelector(state=>state.UI.productPopup);
 
   useEffect(()=>{
         console.log('the menu status from the app : ',menuStatus) 
@@ -31,6 +33,10 @@ function GuestLayout() {
       {
         searchBarStatus && <SearbarPopup/>
       }
+      {
+        productPopup && <ProductPopUp/>
+      }
+      
       <Footer/>
 
     </>
@@ -38,4 +44,4 @@ function GuestLayout() {
   )
 }
 
-export default GuestLayout;
+export default Layout;
