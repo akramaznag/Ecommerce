@@ -1,18 +1,50 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0,1;1,9..144,300..700,0,1&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
+@source inline("bg-tan bg-success text-success bg-cream text-cream bg-darkGreen text-darkGreen");
 @theme{
 
-    /* colors: */
-    --color-cream:oklch(60% .13 45);
-    --color-darkBrown:#1c1c1c;
-    --color-darkGreen:oklch(32% .045 155);
-    --color-saffron: oklch(78% 0.13 75);
-    --color-muted:oklch(50% .025 55);
-    --color-success:oklch(55% .1 150);
-    --color-tan: #c07e45;
-    --borderColor: border-gray-400/60;
-    --color-ink: #1a1a1a;
+   /* Brand colors */
+--color-cream: oklch(60% .13 45);
+--color-dark-brown: #1c1c1c;
+--color-dark-green: oklch(32% .045 155);
+--color-saffron: oklch(78% .13 75);
+--color-tan: #c07e45;
+
+/* Base */
+--color-background: oklch(96.5% .012 75);
+--color-foreground: oklch(22% .02 50);
+
+/* Components */
+--color-card: oklch(93.5% .022 70);
+--color-card-foreground: oklch(22% .02 50);
+--color-popover: oklch(97.5% .01 75);
+--color-popover-foreground: oklch(22% .02 50);
+
+/* Semantic */
+--color-primary: var(--color-dark-green);
+--color-primary-foreground: var(--color-background);
+
+--color-secondary: oklch(90% .03 70);
+--color-secondary-foreground: var(--color-foreground);
+
+--color-muted-foreground: oklch(50% .025 55);
+
+--color-accent: var(--color-cream);
+--color-accent-foreground: var(--color-popover);
+
+--color-success: oklch(55% .1 150);
+--color-destructive: oklch(55% .2 28);
+--color-destructive-foreground: oklch(98% 0 0);
+
+/* Borders & inputs */
+--color-border: oklch(84% .025 65);
+--color-input: var(--color-border);
+--color-ring: var(--color-cream);
+
+/* Ink */
+--color-ink: oklch(20% .02 50);
+--color-ink-foreground: oklch(94% .02 75);
 
 
 
@@ -30,6 +62,7 @@
     --text-small:12px;
 
 }
+
 
 
 

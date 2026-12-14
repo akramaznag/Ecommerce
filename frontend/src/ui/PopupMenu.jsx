@@ -1,11 +1,28 @@
 import React from 'react'
 import {X} from "lucide-react";
 import { useDispatch} from 'react-redux';
-import {toggleMenu} from "../redux/uiSlice.js";
-import { links } from '../static/static.js';
+import {toggleMenu,setCategory} from "../redux/uiSlice.js";
+import { categories , products} from '../static/static.js';
+import { Link } from 'react-router-dom';
+
+
 
 export default function PopupMenu() {
   const dispatch = useDispatch();
+
+ const handleClick = (category)=>{
+  
+          const updatedCategory={
+  
+              productsTotalByCategory:products.filter(product=>product.category===category).length,
+              activeCategory:category,
+          }
+  
+          dispatch(setCategory(updatedCategory));
+          dispatch(toggleMenu(false));
+          
+  
+      }
   return (
     <div className='fixed inset-0 z-50'  style={{ backgroundImage: "url('/images/zayn-menu-background.jpg')" }}>
       <div className='flex justify-between p-5'>
@@ -17,19 +34,20 @@ export default function PopupMenu() {
               {/*Menu Links*/}
 
              <div className='flex flex-col gap-y-5'>
-              {links.map((e,index)=>{
+                    {categories. map((category,index)=>{
                                   return(
 
-                                  <div className='flex items-center gap-x-3 cursor-pointer'>
+                                  <Link to={'/shopAll'} onClick={()=>handleClick(category)} key={index} className='flex items-center gap-x-3 cursor-pointer'>
 
                                       <div className='text-md text-saffron'>{"0"+(index+1)}</div>
                                       <div key={index} className=' text-5xl font-serif italic text-[#f4efe6] tracking first-letter:capitalize'>
-                                        {e}                              
+                                           {category=== 'Small Leather Goods' ? 'atelier':category === 'All' ? 'shop All':category}
                                       </div>
 
-                                  </div>  
+                                  </Link>  
                                   )
-                              })}
+                      })
+                    }
              </div>
 
             </div>      
@@ -38,7 +56,7 @@ export default function PopupMenu() {
             {/* Close Menu */}
 
               
-            <X onClick={()=>dispatch(toggleMenu(false))} className="text-white font-bold w-6 h-6 cursor-pointer"/>
+            <X onClick={()=>dispatch(toggleMenu(false))} className="text-white font-bold w-8 h-8 cursor-pointer"/>
 
               
       </div>

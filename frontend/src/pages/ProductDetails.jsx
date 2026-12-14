@@ -1,6 +1,6 @@
 
 import ProductCard from '../components/ProductCard';
-import { products,options ,pricesRange} from '../static/static';
+import { products,pricesRange} from '../static/static';
 import useProductFilter from '../hooks/useProductFilter';
 import pBag from "../assets/pBag.jpg";
 import pBelt from "../assets/pBelt.jpg";
@@ -11,9 +11,25 @@ import { HeartIcon, MapIcon, MapPin, MapPinIcon, MessageCircle, MinusIcon, Phone
 import { useParams } from 'react-router-dom';
 import { getProductById } from '../api/crud/CrudMethods';
 import { Link } from 'react-router-dom';
+import {setCategory} from "../redux/uiSlice.js";
+import { useDispatch } from 'react-redux';
 
 
 export default function ProductDetails() {
+
+    const dispatch = useDispatch();
+
+    const handleClick = (category)=>{
+
+        const updatedCategory={
+
+            productsTotalByCategory:products.filter(product=>product.category===category).length,
+            activeCategory:category,
+        }
+
+        dispatch(setCategory(updatedCategory))
+
+    }
 
     const {id}= useParams();
     
@@ -56,7 +72,7 @@ export default function ProductDetails() {
     
    
      return (
-       <div className='w-full px-5 md:px-7 py-4  lg:px-10 flex flex-col items-center  gap-y-10 min-h-screen'>
+       <div className='w-full px-7 py-4  lg:px-10 flex flex-col items-center  gap-y-10 min-h-screen'>
    
 
         <div className='flex flex-col gap-y-6 w-full h-auto'>
@@ -64,9 +80,9 @@ export default function ProductDetails() {
             {/* navigation menu */}
             <div className='text-small uppercase tracking-[0.16em] text-muted font-poppins flex items-center gap-x-2'>
 
-                <Link to={'shopAll/'}>Home</Link>
+                <Link to={'/shopAll'}>Home</Link>
                 <span>/</span>
-                <Link to={`/${product.category[0].toUpperCase()+product.category.slice(1) }`} >{product.category}</Link>
+                <Link to={`/shopAll`}  onClick={()=>handleClick(product.category)}>{product.category}</Link>
                 <span>/</span>
                 <span className='text-black'>{product.name}</span>    
             </div>
@@ -96,13 +112,13 @@ export default function ProductDetails() {
                 </div>
 
                 {/*product details  */}
-                <div className='w-full md:w-[48%] h-auto flex flex-col gap-y-4 bg-red ml-5'>
+                <div className='w-full md:w-[48%] h-auto flex flex-col gap-y-4 bg-red md:ml-5'>
 
                     {/* product category */}
                     <div className='text-cream text-sm uppercase tracking-[0.15em] font-poppins'>{product.category}</div>
 
                     {/* product title/name */}
-                    <div className='text-6xl capitalize font-fraunces'>{product.name}</div>
+                    <div className='text-4xl md:text-6xl capitalize font-fraunces'>{product.name}</div>
 
                       {/* product price / storage */}
                       <div className={`w-full h-auto flex gap-3  ${product.originalPrice ? 'flex-col md:flex-row lg:flex-col' : 'flex-row justify-between'} `}>
@@ -360,19 +376,19 @@ export default function ProductDetails() {
                         {/* Delivery info */}
                         <div className='w-full h-auto flex items-center border-y border-gray-400/60 py-8 '>
 
-                            <div className='p-5 w-1/3 bg-red-100 flex flex-col gap-3 justify-center items-center'>
-                                <Truck className='w-5 h-5'/>
-                                 <div className='text-sm muted font-poppins'>24–72h delivery</div>
+                            <div className='p-2 md:p-5 w-1/3 bg-red-100 flex flex-col gap-3 justify-center items-center'>
+                                <Truck className='w-4 h-4 md:w-5 md:h-5'/>
+                                 <div className='text-tiny md:text-sm muted font-poppins'>24–72h delivery</div>
                             </div>
                             
-                            <div className='p-5 w-1/3 bg-red-100 flex flex-col gap-3 justify-center items-center'>
-                                <MapPinIcon className='w-5 h-5'/>
-                                 <div className='text-sm muted font-poppins first-letter:capitalize'>cash on delivery</div>
+                            <div className='p-2 md:p-5 w-1/3 bg-red-100 flex flex-col gap-3 justify-center items-center'>
+                                <MapPinIcon className='w-4 h-4 md:w-5 md:h-5'/>
+                                 <div className='text-tiny md:text-sm muted font-poppins first-letter:capitalize '>cash on delivery</div>
                             </div>
                             
-                            <div className='p-5 w-1/3 bg-red-100 flex flex-col gap-3 justify-center items-center'>
-                                <RotateCcw  className='w-5 h-5'/>
-                                 <div className='text-sm muted font-poppins'>14 day returns</div>
+                            <div className='p-2 md:p-5 w-1/3 bg-red-100 flex flex-col gap-3 justify-center items-center'>
+                                <RotateCcw  className='w-4 h-4 md:w-5 md:h-5'/>
+                                 <div className='text-tiny md:text-sm muted font-poppins first-letter:capitalize'>14 day returns</div>
                             </div>
                             
 
@@ -464,13 +480,13 @@ export default function ProductDetails() {
 
                {/*products lists  */}
 
-            <div className='flex flex-col gap-y-5 md:h-[600px]'>
+            <div className='flex flex-col gap-y-5  lg:h-[600px]  w-full'>
 
                 <div className='text-5xl font-fraunces first-letter:capitalize'>
                     you may <span className='italic'> also like </span>
                 </div>   
 
-                <div className='w-full gap-5 grid grid-cols-4 h-auto mt-5'>    
+                <div className='w-full gap-5 grid grid-cols-4 h-auto mt-5  '>    
                     
                                 {/*product card */}
                                     {

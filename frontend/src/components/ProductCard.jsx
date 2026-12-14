@@ -1,9 +1,24 @@
 import {ArrowRight,ArrowUpRight, EyeIcon, Heart, PlusIcon, Quote, Star} from "lucide-react";
+import { useDispatch,useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { addToWishList } from "../redux/uiSlice";
  export default function ProductCard({product}) {
+     
+  const wishList = useSelector(state=>state.UI.wishList);
+
+  const dispatch = useDispatch();
+
+
+  const handleWishList=(e,product)=>{
+
+    e.preventDefault()
+    
+     dispatch(addToWishList(product))
+  }
+
    return (
         
-        <a href={`/product/${product.id}`} className='h-[250px] md:h-auto col-span-2 lg:col-span-1 bg-red  relative group mb-40 md:mb-40 lg:mb-0'>
+        <a href={`/product/${product.id}`} className=' h-[350px] col-span-4 sm:col-span-2  md:h-auto lg:col-span-1 bg-red  relative group mb-40 md:mb-40 lg:mb-0'>
               <div className='h-full md:h-70 overflow-hidden'>
                     <img className='absolute   inset-0 w-full h-full transform-opacity duration-700 ease-in-out object-cover opacity-100 group-hover:opacity-0 ' src={product.images[0]} alt="" />
                     <img className='absolute   inset-0 w-full h-full transform-opacity duration-700 ease-in-out object-cover opacity-0 group-hover:opacity-100' src={product.images[1]} alt="" />
@@ -27,8 +42,8 @@ import { Link } from "react-router-dom";
                                 }
                             </div>
                                   
-                            <div className='bg-white p-3 rounded-full flex justify-center items-center w-fit '>
-                                <Heart className='w-4 h-4 text-black'/>
+                            <div className={`  bg-white  p-3 rounded-full flex justify-center items-center w-fit `} onClick={(e)=>handleWishList(e,product)} >
+                                <Heart className={`w-4 h-4  ${wishList.find(item=>item.id===product.id)? 'text-cream fill-cream': 'text-black'  }  `}/>
                             </div>
 
                       </div>
@@ -54,7 +69,7 @@ import { Link } from "react-router-dom";
                 </div>
 
                 {/* Product desc */}
-                <div className=' w-full h-20 bg-red  relative md:top-25 flex flex-col gap-2'>
+                <div className=' w-full h-20  bg-red  relative top-5 md:top-25 flex flex-col gap-2'>
 
                       {/* product title and color */}
 

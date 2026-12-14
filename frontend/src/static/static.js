@@ -4,14 +4,84 @@ import pCard from "../assets/pCard.jpg";
 import pWallet from "../assets/pWallet.jpg";
 import atelier from "../assets/atelier.jpg";
 import pBlack from "../assets/pBlack.jpg";
+import { LayoutGrid ,ShoppingBag,Package,MoveDiagonalIcon, Users, Warehouse, ChartColumn,MessageCircle, Clock, CheckCircle, Boxes, HandCoins} from "lucide-react";
 
 export const links =['shopAll','Wallets','Belts','Bags','atelier'];
 
-export const options = ['All','Wallets','Belts','Bags','Small Leather Goods'];
+export const categories = ['All','Wallets','Belts','Bags','Small Leather Goods'];
 
 export const pricesRange = ['≤ 500 MAD','≤ 1.000 MAD','≤ 2.000 MAD','≤ 3.500 MAD'];
 
 export const adminDashboardOptions =['orders','products','customers'];
+
+export const adminMenuOptions =[
+  {
+    option:'overview',
+    icon:LayoutGrid
+  },
+  {
+    option:'orders',
+    icon:ShoppingBag
+  },
+  {
+    option:'products',
+    icon:Package
+  },
+  {
+    option:'categories',
+    icon:MoveDiagonalIcon,
+  },
+  {
+    option:'customers',
+    icon:Users
+  },
+  {
+    option:'inventory',
+    icon:Warehouse
+  },
+  {
+    option:'analytics',
+    icon:ChartColumn
+  },
+   {
+    option:'whatssap',
+    icon:MessageCircle
+  }
+]
+
+export const adminGeneralStatictics=[
+  {
+    title:'Total orders',
+    icon:Package,
+    value:5
+  },
+  {
+    title:'Pending',
+    icon:Clock,
+    value:1
+  },
+  {
+    title:'Confirmed',
+    icon:CheckCircle,
+    value:2
+  },
+  {
+    title:'Customers',
+    icon:Users,
+    value:100
+  },
+  {
+    title:'Products',
+    icon:Boxes,
+    value:29
+  },
+  {
+    title:'Revenue',
+    icon:HandCoins,
+    value:`${5300} MAD`
+  },
+
+];
 
 export const orderStatus = [ 'all','pending','confirmed','shipped','delivered','cancelled']
 

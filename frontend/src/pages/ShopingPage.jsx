@@ -1,26 +1,33 @@
 import { Filter, Settings, SlidersHorizontal, X } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import ProductCard from '../components/ProductCard';
-import { products,options ,pricesRange, sortOptions} from '../static/static';
+import { products,pricesRange, sortOptions} from '../static/static';
 import ProductFilterBar from '../components/ProductFilterBar';
 import useProductFilter from '../hooks/useProductFilter';
+import { useSelector } from 'react-redux';
+
+
 
 export default function ShopingPage() {
 
+    
+    const category =useSelector(state=>state.UI.category);
+
+    useEffect(()=>console.log(category),[category])
  
-    const filterProps = useProductFilter(options[0]);
+    const filterProps = useProductFilter();
     
 
   return (
-    <div className='w-full   px-7 py-4  lg:px-10 flex flex-col items-center  gap-y-10 h-[1200px]'>
+    <div className='w-full   px-7 py-4  lg:px-10 flex flex-col items-center  gap-y-10 '>
 
         {/* Main text */}
 
         <div className='flex flex-col md:flex-row md:items-center md:justify-between h-auto w-full my-20'>
                 <div className='flex flex-col  w-full md:w-[60%] '>
 
-                    <h1 className='text-cream text-sm font-sans uppercase tracking-[0.15em] '>The collection · 3 pieces</h1>
-                    <div className='flex flex-col gap-y-1 text-4xl sm:text-5xl md:text-6xl lg:text-8xl  font-fraunces  '>All pieces</div>
+                    <h1 className='text-cream text-sm font-sans uppercase tracking-[0.15em] '>The collection {category.productsTotalByCategory} pieces</h1>
+                    <div className='flex flex-col gap-y-1 text-4xl sm:text-5xl md:text-6xl lg:text-8xl  font-fraunces  first-letter:capitalize'> {category.activeCategory==='All'? 'All pieces':category.activeCategory} </div>
 
                 </div>
 
@@ -37,23 +44,26 @@ export default function ShopingPage() {
 
         {/* filter */}
 
-        <ProductFilterBar filterProps={filterProps}/>
+        <ProductFilterBar  filterProps={filterProps}/>
 
     
 
 
-        {/*products lists  */}
-         <div className='w-full gap-5 grid grid-cols-4 h-auto mt-5'>    
-       
-                {/*product card */}
-                    {
-                        products.map((product,index)=>{
-                           return (
-                                     <ProductCard key={index} product={product} />
-                             )
-                           })
-                    }
-        </div>
+          <div className='flex flex-col gap-y-5  lg:h-[600px]  w-full'>
+        
+                        <div className='w-full gap-5 grid grid-cols-4 h-auto mt-5  '>    
+                            
+                                        {/*product card */}
+                                            {
+                                                products.map((product,index)=>{
+                                                return (
+                                                            <ProductCard key={index} product={product} />
+                                                    )
+                                                })
+                                            }
+                        </div>
+        
+                    </div>  
 
 
 

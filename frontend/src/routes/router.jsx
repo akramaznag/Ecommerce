@@ -2,17 +2,26 @@ import { createBrowserRouter } from "react-router-dom";
 import Layout from "../layouts/Layout";
 import LandingPage from "../pages/LandingPage";
 import ShopingPage from "../pages/ShopingPage";
-import BeltsPage from "../pages/BeltsPage";
-import BagsPage from "../pages/BagsPage";
-import WalletsPage from "../pages/WalletsPage"
+
 import ProductDetails from "../pages/ProductDetails";
 import AdminDashboard from "../pages/admin/AdminDashboard"
+import LoginPage from "../pages/auth/LoginPage";
+import RegisterPage from "../pages/auth/RegisterPage";
+import WishListPage from "../pages/WishListPage";
 const router = createBrowserRouter(
     [
         {
             path:'/',
             element:<Layout/>,
             children:[
+                {
+                    path:'login/',
+                    element:<LoginPage/>
+                },
+                {
+                    path:'register/',
+                    element:<RegisterPage/>
+                },
 
                 //admin route
                 {
@@ -27,18 +36,11 @@ const router = createBrowserRouter(
                     path:'shopAll/',
                     element:<ShopingPage/>
                 },
-                {
-                    path:'Wallets/',
-                    element:<WalletsPage/>
+                 {
+                    path:'wishList/',
+                    element:<WishListPage/>
                 },
-                {
-                    path:'Bags/',
-                    element:<BagsPage/>
-                },
-                {
-                    path:'Belts/',
-                    element:<BeltsPage/>
-                },
+               
                 {
                     path:'product/:id',
                     element:<ProductDetails/>

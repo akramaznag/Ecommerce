@@ -1,13 +1,35 @@
 import { Filter, Settings, SlidersHorizontal, X } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
-import { products,options ,pricesRange, sortOptions} from '../static/static.js';
-import {Link} from 'react-router-dom'
+import { products,pricesRange, sortOptions, categories} from '../static/static.js';
+import {Link} from 'react-router-dom';
+import {setCategory} from "../redux/uiSlice.js";
+import { useDispatch ,useSelector} from 'react-redux';
+
 
 export default function ProductFilterBar({filterProps}) {
 
-   
+    const dispatch = useDispatch();
 
-    const {activeOption,setActiveOption,isFilterOpened,setIsFilterOpened,activePriceRange,setActivePriceRange,inStock,setInStock,clearFilter}=filterProps
+    const category =useSelector(state=>state.UI.category);
+
+    useEffect(()=>console.log(category),[category])
+
+    const {isFilterOpened,setIsFilterOpened,activePriceRange,setActivePriceRange,inStock,setInStock,clearFilter}=filterProps;
+
+    const handleClick=(category)=>{
+
+        const updatedCategory= {
+            activeCategory:category,
+            productsTotalByCategory:products.filter(product=>product.category===category).length ?? 10,
+            
+        }
+
+
+
+       dispatch( setCategory(updatedCategory) )
+
+    }
+
 
   return (
       
@@ -30,10 +52,10 @@ export default function ProductFilterBar({filterProps}) {
                             {/* options */}
                             <div className='w-full h-auto hidden md:flex md:items-center md:gap-x-5'>
                                     {
-                                        options.map((option,index)=>{
+                                        categories.map((option,index)=>{
                                         
                                             return(
-                                                <Link to={option==='All'? '/shopAll':`/${option}`} key={index} onClick={()=>setActiveOption(option)} className={`w-fit px-3.5 py-2.5 rounded-full flex items-center justify-center cursor-pointer  ${activeOption===option ? 'bg-black text-white/80' : 'hover:bg-gray-200 '}  text-small uppercase font-semibold tracking-[0.2em] `}>{option}</Link>
+                                                <div key={index} onClick={()=>handleClick(option)  } className={`w-fit px-3.5 py-2.5 rounded-full flex items-center justify-center cursor-pointer  text-small uppercase font-semibold tracking-[0.2em]   ${option===category.activeCategory && 'bg-black text-white' } `}>{option}</div>
                                         
                                             );
                                         })
@@ -77,9 +99,9 @@ export default function ProductFilterBar({filterProps}) {
                                     <div className='flex flex-wrap gap-3'>
 
                                             {
-                                                options.filter(option => option !== 'All').map((option, index) => (
+                                                categories.filter(option => option !== 'All').map((option, index) => (
                                                     
-                                                    <div onClick={()=>setActiveOption(option)} key={option}  className={`w-fit cursor-default px-3 text-sm font-poppins capitalize py-2 h-auto border border-gray-400/60 flex items-center justify-center ${activeOption===option ? 'bg-black text-white/80' : 'hover:bg-gray-200 '}`}>
+                                                    <div key={option} onClick={()=>handleClick(option)}  className={`w-fit cursor-default px-3 text-sm font-poppins capitalize py-2 h-auto border border-gray-400/60 flex items-center justify-center ${option===category.activeCategory && 'bg-black text-white' }`}>
                                                             {option}
                                                     </div>
                                                     ))
@@ -145,16 +167,15 @@ export default function ProductFilterBar({filterProps}) {
     
     
                         {/* category tag */}
-    
-                        {
-                        activeOption &&
+
+                         {
+                            category.activeCategory!=='All' &&
                             <div className='bg-purple-200 text-black/80 rounded-full px-3 py-1.5 flex items-center gap-2 text-sm w-fit'>
-                                {activeOption}
-                                <X className='w-3 h-3' onClick={()=>setActiveOption(null)}/>
+                                {category.activeCategory}
+                                <X className='w-3 h-3' onClick={()=>dispatch(setCategory({ productsTotalByCategory:products.length,activeCategory:categories[0]}))}/>
                             </div> 
                         }
     
-                        
     
     
                         {/* price range tag */}
@@ -175,15 +196,17 @@ export default function ProductFilterBar({filterProps}) {
                             <X className='w-3 h-3' onClick={()=>setInStock(false)}/>
                         </div> 
                         }
-    
                         {
-                            (inStock || activePriceRange || activeOption) &&
+
+                               (inStock || activePriceRange || category.activeCategory !=='All') &&
                             <div  onClick={()=>clearFilter()} className='cursor-pointer bg-orange-100 text-cream rounded-full px-3 py-1.5 flex items-center gap-2 text-small uppercase tracking-[0.16em] font-poppins w-fit'>
                             clear all
                         </div> 
                             
     
                         }
+
+    
     
     
                     </div>

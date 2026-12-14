@@ -1,18 +1,22 @@
 import React, { useEffect, useState } from 'react'
 import {Heart, Menu, Search, ShoppingBag, UserIcon} from "lucide-react";
 import { useDispatch} from 'react-redux';
-import {toggleMenu,toggleSearchBar} from "../redux/uiSlice.js"
-import {links} from '../static/static.js'
+import {toggleMenu,toggleSearchBar,setCategory} from "../redux/uiSlice.js"
+import {categories, links} from '../static/static.js'
 import { Link } from 'react-router-dom';
 
 export default function Header() {
 
     const dispatch = useDispatch();
- 
-
-
     const [isScrolled,setIsScrolled]=useState(false);
 
+    const handleClick=(category)=>{
+ 
+ 
+ 
+        console.log( dispatch(  setCategory({activeCategory:category,productsTotalByCategory:10}) ))
+ 
+     }
 
   useEffect(() => {
     let previousScrollY = window.scrollY;
@@ -61,21 +65,22 @@ export default function Header() {
         </div>
 
      </div>
-    <div className={`w-full font-poppins bg-gray-100 flex  sticky top-0 z-40 px-7 py-4  lg:px-10 lg:py-4 items-center gap-x-3 border-gray-300 ${isScrolled ? 'border-b  shadow-sm transform-all duration-200 ease-in-out':''}`} >
+    <div className={`w-full font-poppins bg-gray-50 flex  sticky top-0 z-40 px-7 py-4  lg:px-10 lg:py-4 items-center gap-x-3 border-gray-300 ${isScrolled ? 'border-b  shadow-sm transform-all duration-200 ease-in-out':''}`} >
         {/* Header menu */}
-        <div className='flex w-full lg:w-[36.5%]'>
+        <div className='flex w-full lg:w-[37.5%]'>
            
-           <div className='hidden lg:flex font-sans uppercase tracking-[0.30em] text-xs font-semibold gap-x-6 bg-green'>
-                {links.map((e,index)=>{
+           <div className='hidden lg:flex font-medium uppercase tracking-[0.30em] text-xs font-poppins gap-x-6 bg-green'>
+                {categories. map((category,index)=>{
                     return(
 
-                        <Link to={e} key={index}  className='relative cursor-pointer 
+                        <Link to={'/shopAll'} onClick={()=>handleClick(category)} key={index}  className='relative cursor-pointer 
                         after:content[""] after:absolute after:w-full after:bg-cream after:h-[1px] after:bottom-[-7px] 
                         after:left-0 after:scale-x-0 after:origin-left after:transition-transform after:duration-300 after:ease-in-out 
                         hover:after:scale-x-100'>
-                        {e==='shopAll' ? 'shop all':e}
+
+                        {category=== 'Small Leather Goods' ? 'atelier':category === 'All' ? 'shop All':category}
                         
-                        </Link>
+                        </Link >
                     )
                 })}
            </div>
@@ -98,14 +103,14 @@ export default function Header() {
                 <div className='uppercase tracking-[0.20em] hidden md:block md:text-xs font-sans font-semibold '>search</div>
             </div>
 
-            <div className='flex items-center gap-x-2 hover:text-cream hover:cursor-default'>
+            <Link to={'/login'} className='flex items-center gap-x-2 hover:text-cream hover:cursor-default'>
                 <UserIcon className='w-4 h-4 md:w-4.5 md:h-4.5 font-sans font-semibold' />
                 <div className='uppercase tracking-[0.20em] hidden md:block md:text-xs font-sans font-semibold '>login</div>
-            </div>
+            </Link>
 
-             <div className='flex items-center hover:text-cream'>
+             <Link to={'/wishList'} className='flex items-center hover:text-cream'>
                 <Heart className='w-4 h-4 md:w-4.5 md:h-4.5 font-sans font-semibold' />
-            </div>
+            </Link>
 
              <div className='flex items-center gap-x-2 hover:text-cream cursor-default'>
                 <ShoppingBag className='w-4 h-4 md:w-4.5 md:h-4.5 font-sans font-semibold' />
